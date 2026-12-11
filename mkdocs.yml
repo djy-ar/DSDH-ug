@@ -36,6 +36,8 @@ nav:
       - 第 11 章　生成式 AI: 教材/ch11.html
       - 第 12 章　AI 前沿: 教材/ch12.html
       - 第 13 章　综合项目: 教材/ch13.html
+  - 实验:
+      - CBDB 人物关系网络: experiments/cbdb.md
   - 课堂游戏: games.md
 
 markdown_extensions:
