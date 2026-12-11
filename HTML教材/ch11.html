@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第11章 　大语言模型与生成式 AI · 数字教材</title>
+<title>第10章 　机器学习与深度学习基础 · 数字教材</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,8 +12,8 @@
     <div class="brand">《数据科学与数字人文》· 数字教材<small>智能技术实战主线 · 信息资源管理专业</small></div>
     <nav>
       <a href="index.html">门户</a>
-      <a href="ch10.html">上一章</a>
-      <a href="ch12.html">下一章</a>
+      <a href="ch09.html">上一章</a>
+      <a href="ch11.html">下一章</a>
       <a href="https://github.com/DSDH-Python/DSDH">仓库</a>
     </nav>
   </div>
@@ -21,105 +21,86 @@
 
 <div class="doc">
   <aside class="side">
-<h4>第 11 章 目录</h4>
+<h4>第 10 章 目录</h4>
 <a href="#lead" class="cur">导语与学习目标</a>
-<a href="#s110">11.0 思政导入</a>
-<a href="#s111">11.1 生成式 AI 进了人文书房</a>
-<a href="#s112">11.2 提示工程：会问才会答</a>
-<a href="#s113">11.3 RAG：让 LLM 接上你的语料</a>
-<a href="#s114">11.4 智能体：多步自主任务</a>
-<a href="#s115">11.5 局限与风险：幻觉、版权与学术诚信</a>
-<a href="#s116">11.6 伦理坐标：署名、透明、不替代思考（本章核心能力）</a>
-<a href="#s117">11.7 综合实践：构建 RAG 问答并核查幻觉</a>
-<a href="#s118">11.8 讨论与小结：人机协同、学术责任与研究方法</a>
-<a href="#s119">11.9 学术前沿与延伸阅读</a>
+<a href="#s100">10.0 思政导入</a>
+<a href="#s101">10.1 为什么人文也要懂一点模型</a>
+<a href="#s102">10.2 监督学习：特征、标签与训练</a>
+<a href="#s103">10.3 无监督学习：聚类与降维</a>
+<a href="#s104">10.4 评估：准确率之外</a>
+<a href="#s105">10.5 可解释性：SHAP 与注意力</a>
+<a href="#s106">10.6 伦理坐标：从历史数据学的"历史偏见"（本章核心能力）</a>
+<a href="#s107">10.7 综合实践：聚类探索与文本分类解释</a>
+<a href="#s108">10.8 讨论与小结：方法迭代、岗位变化与模型评估</a>
+<a href="#s109">10.9 学术前沿与延伸阅读</a>
   </aside>
   <main class="content">
-<h1>第 11 章　　大语言模型与生成式 AI</h1>
-<div class="callout quote" id="lead"><p><b>学习目标</b>：完成本章后，你应能<br>（1）用提示工程从 LLM 得到稳定可用的回答；<br>（2）说明 RAG 如何给模型接上你的专属语料、抑制幻觉；<br>（3）描述智能体（agent）能承担的探索视野，并记录工具调用轨迹与失败点；<br>（4）在学术诚信前提下负责任地使用生成式 AI。</p></div><h3 class="sec-h" id="s110">11.0 思政导入</h3>
-<div class="kbcase"><div class="callout quote"><p><b>思政融入（课程思政）</b>：大模型是新一轮科技竞争的制高点，<b>关键核心技术自主可控</b>关乎国家发展与安全。使用生成式 AI 时，既要提升效率，也要防范对外部工具的过度依赖与数据外泄风险，并严守<b>学术诚信</b>底线。把 AI 当作助手而非大脑，才能在开放竞争中站稳脚跟。</p></div>
-<div class="callout quote"><p><b>思政案例（课程思政示范案例 / AI 思政课 知识库）</b>：可参照“人工智能赋能大思政课”（宫长瑞）“伦理为先，技术为器；教师为主，技术为辅”，以及“人工智能在数字思政中的主体之争”（黄闪闪）“智能系统不能成为教学主体”的论断，并呼应人民日报“新型举国体制、自立自强”的导向——把 AI 当助手，不走被卡脖子之路。</p></div></div>
+<h1>第 10 章　机器学习与深度学习基础</h1>
+<div class="callout quote" id="lead"><p><b>学习目标</b>：完成本章后，你应能<br>（1）区分监督学习与无监督学习；<br>（2）解释训练/验证/测试与过拟合；<br>（3）用混淆矩阵等指标（而非仅准确率）评估一个模型；<br>（4）指出训练数据偏见会怎样被模型继承与放大。</p></div><h3 class="sec-h" id="s100">10.0 思政导入</h3>
+<div class="kbcase"><div class="callout quote"><p><b>思政融入（课程思政）</b>：算法若有偏见，会悄然加剧现实中的不平等。作为人文研究者，你有责任让模型<b>向善、向公</b>——在训练与评估中主动纠偏，不让技术放大歧视。科技是手段，人的尊严与社会公平才是目的；这既是伦理，也是价值立场。</p></div>
+<div class="callout quote"><p><b>思政案例（课程思政示范案例 / AI 思政课 知识库）</b>：可参照高职教师人工智能伦理研究（韩燕霞，基于 5 个国际文件）提出的“透明度、公平性、隐私保护”三维度——让模型向善、向公。</p></div></div>
+<figure class="chapter-figure"><img src="../assets/dsdh/ch10_diagram.png" alt="机器学习从问题定义到训练评估与解释复核的流程"><figcaption>机器学习：训练、评估与解释共同构成证据链</figcaption></figure>
 <span class="mod mod-lead">导学</span>
-<h3 class="sec-h" id="s111">11.1 生成式 AI 进了人文书房</h3>
-<p><img alt="大语言模型与检索增强生成（RAG）概念图" src="../assets/dsdh/Clean_academic_illustration_of_2026-09-09T07-01-06.png" /></p>
-<p>大语言模型能概括、改写、分类和回答问题，适合辅助整理大量材料；它生成的是根据上下文计算出的候选文本，并不天然知道出处或事实真假。它可能把不同史料混在一起、虚构引用，或用流畅语气掩盖不确定性。</p>
-<p><strong>真实案例：历史植物目录的信息抽取。</strong> 一项 2025 年《Computational Humanities Research》研究以 1898–2008 年美国农业部植物引种目录为材料，把 OCR、定制分段规则和 LLM 组合成结构化抽取流程；结果显示，模型间表现不同，较新的模型不一定最好。它说明 LLM 可帮助处理格式变化的历史文献，但需先解决 OCR 与版面问题，再逐条校验抽取结果。</p>
+<h3 class="sec-h" id="s101">10.1 为什么人文也要懂一点模型</h3>
+<p>前面的章节帮助我们整理、解释数据；机器学习进一步从样本中学习规律，用于预测或归类，例如辅助比较书信作者、探索文本主题或给器物提供候选断代。经典案例是对《联邦党人文集》匿名篇章的作者归属分析：量化词汇使用与统计推断为争议作者问题提供了证据，但结论依赖文本版本、候选作者和特征选择。模型可以帮助检验假设，不会替代文献考证。</p>
+<p>理解模型的目标不是把每个研究者训练成工程师，而是能够追问：训练数据代表谁？测试方式是否公平？错误会落在哪些材料上？模型结论能否由独立证据复核？</p>
 <span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s112">11.2 提示工程：会问才会答</h3>
-<p>好提示要交代<strong>任务、输入、边界、输出格式和失败时如何处理</strong>。例如要求模型从墓志中抽取人物关系时，可要求逐条返回原文证据、关系类型、置信状态；遇到文中没有的信息，必须写"未见记载"，不得推断补齐。</p>
-<p>少样本示例能帮助模型理解格式，但也可能把示例中的时代、语体或分类偏差带入新材料。对结构化输出，应使用 JSON Schema 或程序校验字段和类型；即使格式合法，也仍需人工核实语义和引文。</p>
+<h3 class="sec-h" id="s102">10.2 监督学习：特征、标签与训练</h3>
+<p>监督学习用"带答案的例题"训练：给模型一组"特征→标签"（如文本特征→文体类别），让它对未见样本预测。<strong>分类</strong>输出类别，<strong>回归</strong>输出数值；两者都需要有代表性的标注数据和清晰的标签定义。</p>
+<p>人文材料中的标签往往来自后人编目或学者判断，不是天然正确的答案。训练、验证和测试数据应按研究问题切分：若要预测新作者，就不能让同一作者的作品同时泄漏进训练集和测试集；若要预测未来时间，也要按时间切分。否则模型可能记住版本、作者或编者线索，而非学习到声称的风格。</p>
 <span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s113">11.3 RAG：让 LLM 接上你的语料</h3>
-<p><strong>RAG（检索增强生成）</strong>先从指定语料检索片段，再把问题和片段一起提供给模型生成回答。一个可核查的实现需要保留文档标识、页码或段落位置，并在答案中对每项事实给出对应证据。检索结果相关，不等于答案已被支持；模型也可能误读证据或加入片段外知识。</p>
-<p>评估 RAG 至少分两层：检索是否找回正确材料，回答中的主张是否被材料蕴含。遇到语料未覆盖的问题，系统应明确说明"当前资料无法回答"，而不是用常识填空。</p>
+<h3 class="sec-h" id="s103">10.3 无监督学习：聚类与降维</h3>
+<p>无监督学习没有预设标签，研究者使用<strong>聚类</strong>寻找相似样本群，用<strong>降维</strong>把高维特征压缩到较易观察的空间。它适合探索"材料是否出现值得追问的结构"，例如先把不同地区的报刊文章聚类，再回到原文阅读代表样本。</p>
+<p>聚类结果会受文本清洗、向量表示、距离函数、聚类数和随机初始化影响；二维投影可能扭曲点间距离，图上分开的簇未必代表真实流派。应比较多个参数和随机种子，报告稳定性，并用领域知识与原文抽样解释簇的含义，而不是直接给算法发现的组命名为历史派别。</p>
+<span class="mod mod-theory">理论</span>
+<h3 class="sec-h" id="s104">10.4 评估：准确率之外</h3>
+<ul>
+<li><strong>过拟合</strong>：模型把训练集"背下来"，换新数据就垮——所以必须分<strong>训练/验证/测试</strong>；</li>
+<li><strong>混淆矩阵</strong>：看"把 A 判成 B"错在哪，比单一准确率信息量大；</li>
+<li><strong>精确率与召回率</strong>：前者关注预测为正的样本中有多少正确，后者关注真实正例有多少找回；F1 是二者的调和平均；</li>
+<li><strong>基线</strong>：模型总要比"全判最多类"等简单方法更有用，且应与同一测试集上的基线比较。</li>
+</ul>
+<p>例如，若某类文献只占测试集的 5%，模型把所有文献都判为"其他"仍有 95% 准确率，却一个目标文献也找不出来。选择指标应由错误成本决定，并同时报告各类样本数、混淆矩阵和宏平均指标。</p>
 <figure>
-  <img src="../assets/dsdh/ch11_rag_evidence.svg" alt="从研究问题、带来源的语料检索、模型生成到逐条人工证据核验的RAG流程图">
-  <figcaption>RAG 的证据闭环：检索帮助定位材料，最终事实核验仍需回到原文。</figcaption>
+  <img src="../assets/dsdh/ch10_confusion_matrix.svg" alt="含34个真负例、16个误报、6个漏报、44个真正例的二分类混淆矩阵合成示例">
+  <figcaption>混淆矩阵教学图：数值为合成数据，展示误报与漏报的区别，不是任何模型的实测表现。</figcaption>
 </figure>
 <span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s114">11.4 智能体：多步自主任务</h3>
-<p><strong>智能体（agent）</strong>通过循环执行模型推理、工具调用和结果检查来完成多步骤任务。例如可先搜索目录、汇总书目信息，再生成待核年表。每项外部操作都需要预先授权：文件读写、联网访问和数据提交的范围应有明确限制；关键步骤保存工具调用、输入输出和时间记录。</p>
-<p>对于人文研究，适合先让智能体生成"候选结果"，再由研究者逐项确认；不要让未经检查的智能体自动修改原始语料、删除记录或直接发布结论。增加智能体步骤也会增加失败点，是否值得使用应通过小样本对照判断。</p>
-<h4>小练习 11.2（智能体：多步任务与失败点记录）</h4>
-<div class="labtask"><p>取第 2 章审计过的一批小数据（10–30 条即可），让智能体完成一条三步任务：① 读取并统计字段缺失；② 生成一份待核年表或目录；③ 输出每一步的证据来源。人工在同一批数据上做一遍，作为基线。</p>
-<ul>
-<li><b>先看轨迹</b>：记录每步的工具调用、输入摘要、输出摘要、时间与是否人工确认；只给只读权限，禁止写入、删除、联网外发和付费调用。</li>
-<li><b>再找失败点</b>：标出至少一处智能体做错或"看起来对但无依据"的地方，写明你如何发现、如何修正。</li>
-<li><b>产出与量规</b>：人工基线 + 智能体产物 + 失败点清单 + 100 字对照反思。评价按轨迹完整（30%）、失败点识别有据（30%）、人工把关明确（20%）、对照结论克制（20%）。</li>
-</ul>
-<p><b>红线</b>：智能体只产出候选结果；未经逐项确认，不得修改原始语料、删除记录或直接进入结题报告。</p></div>
+<h3 class="sec-h" id="s105">10.5 可解释性：SHAP 与注意力</h3>
+<p>黑箱模型不能直接当人文结论。SHAP 等特征归因方法可估计某个特征对当前模型预测的贡献，但解释依赖背景样本、特征相关性和模型设定；它解释的是模型为何这样预测，不是历史现象为何发生。</p>
+<p>注意力权重也不能简单当作模型"理解了什么"的证据。可解释性应与反事实测试、错误样本检查、不同子群体的评估和外部证据结合。Ries、van Dalen-Oskam 与 Offert（2023）关于数字人文可复现性与可解释性的讨论，强调把分析流程、数据处理与模型解释写进研究记录：<a href="https://doi.org/10.1007/s42803-023-00078-7">研究文章</a>。</p>
 <span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s115">11.5 局限与风险：幻觉、版权与学术诚信</h3>
+<h3 class="sec-h" id="s106">10.6 伦理坐标：从历史数据学的"历史偏见"（本章核心能力）</h3>
 <ul>
-<li><strong>幻觉</strong>：模型流畅地编造出处与事实（见 V2.1 的 <em>Imperfectly Perfect AI Chatbots</em>）；</li>
-<li><strong>检索与评估偏差</strong>：训练语料可能包含测试材料，或在不同语种、年代和文类上表现悬殊；</li>
-<li><strong>版权与隐私</strong>：上传材料前核查服务条款、授权和敏感信息；数字化不等于允许外传或二次训练；</li>
-<li><strong>学术诚信</strong>：代写、伪造引用是红线。本章 V2.2 的《ChatGPT 生成综述的质量评测与应用策略》《Comparative Study on ChatGPT and Scholars' Abstracts》直接测评了"机器摘要 vs 学者摘要"的差距，值得一读。</li>
+<li><strong>训练数据偏见</strong>：模型学的是"过去的数据"，过去的歧视会被继承（如某类文献被系统性低估）；</li>
+<li><strong>代理歧视</strong>：用" proxies"（如地名替代族群）绕开敏感字段，反而隐蔽地偏见；</li>
+<li><strong>样本外失效</strong>：在一种年代、地区或文类上表现良好，不代表可迁移到另一组材料；</li>
+<li><strong>自证循环</strong>：用模型给史料打标签，再把标签当"事实"喂回训练，偏见固化。</li>
 </ul>
-<p>前述 2025 年历史植物目录研究以跨年代、版式不一的材料比较 LLM 抽取表现，发现模型效果并非按新旧版本简单递增。对研究者来说，关键不是挑一个排行榜最高的通用模型，而是用有代表性的自有样本测量漏抽、错抽和证据回溯率。</p>
-<span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s116">11.6 伦理坐标：署名、透明、不替代思考（本章核心能力）</h3>
-<ul>
-<li><strong>透明声明</strong>：凡用 AI 辅助，在作业/论文中写明用了什么、用在哪里；</li>
-<li><strong>不替代思考</strong>：AI 生成的是草稿不是结论，关键判断必须由你做；</li>
-<li><strong>不伪造</strong>：不许用 AI 造文献、造数据、造引用；</li>
-<li><strong>版权合规</strong>：不把受版权文本大规模喂入不明来源的服务；</li>
-<li><strong>数据保护</strong>：不把未公开档案、个人信息或受限材料提交给未经授权的第三方模型；</li>
-<li><strong>可复现说明</strong>：记录模型名称/版本、调用日期、关键提示、参数、人工修改与无法复现之处。</li>
-</ul>
-<p>声明不应只写"使用了 AI"。要说明具体环节、人工核验方式，以及模型生成内容是否进入最终论证；若使用模型整理史料，应保留原文与输出的对应记录，保证读者能够独立复核。</p>
+<p>2024 年关于 LLM 文化数据标注的方法研究提出结构化的标注流程，说明用模型扩大文化材料分析规模时，任务定义、抽样和人工校验仍不可省略：<a href="https://doi.org/10.3389/frai.2024.1365508">Dubourg et al., 2024</a>。对人文项目而言，应报告训练材料的年代、地域、语种、文类、标签来源、测试切分和各子集错误；敏感材料还要评估公开模型与数据是否会造成额外伤害。</p>
 <blockquote>
-<p><strong>一条红线</strong>：任何交付物中，AI 生成内容须标注；伪造引用与数据，按学术不端处理。本课程鼓励"用 AI 提效"，零容忍"用 AI 作弊"。</p>
-<p><strong>现实案例 11.1（AI 的双向放大：论文工厂与 AI 打假）</strong></p>
-<p>生成式 AI 正在同时放大"造假"与"打假"两种能力——这正是本章要你警惕的：
-- <strong>造假一侧</strong>：据多地警方与媒体调查，已出现公司化运营的"论文工厂"，从代写、代投、数据造假到图片处理提供"一条龙"服务；有报道称单家工厂年发表造假论文可达十万篇量级。AI 让批量生成"看似合理"的数据、文本与图像变得廉价。
-- <strong>打假一侧</strong>：同一批技术也被用于监督。围绕 2026 年的打假风波，开源社区出现了用 AI 辅助检查论文数据造假、图片复用与统计异常的工具；《科学》(Science) 于 2026 年 6 月以 <em>Misconduct sleuth in China swiftly gains acclaim for calling out questionable papers</em> 为题报道此事，称民间举报者是治理科研不端过程中"出人意料的盟友"，并引述学者评价：这可能是基层举报者首次借助社交媒体获得广泛正面报道、并推动实质调查的案例。
-- <strong>正面示范</strong>：学术纠错本身不是丑闻。2026 年 2 月，一篇发表于 Science 的动物演化论文，因国内研究团队公开指出其技术缺陷，从发表到撤稿仅 84 天——这就是"可复现 + 公开质疑"机制有效运转的样子。</p>
-<p><strong>补一条红线</strong>：用 AI 造数据、造图片、造引用，与亲手造假同属学术不端；反过来，用 AI 检测异常、做数据审计，是这门课鼓励你掌握的能力。工具中立，人的选择不中立。</p>
-<p><em>资料来源：Science, "Misconduct sleuth in China swiftly gains acclaim for calling out questionable papers"（2026-06-09）；Science 撤稿声明（2026-02-05）。</em></p>
+<p><strong>一条红线</strong>：不把模型输出当"客观真相"；报告必须交代训练数据来源、规模与已知偏差。</p>
 </blockquote>
-<h3 class="sec-h" id="s117">11.7 综合实践：构建 RAG 问答并核查幻觉</h3>
-<h4>任务一：用 RAG 问一本古籍</h4>
-<div class="callout quote"><p><b>小练习 11.1（生成式 AI）</b>：取你的一小组文本（如某人文集或第2章取回的数据集），用最简 RAG 流程（切段→向量化→检索→让模型基于检索段作答）问它一个具体问题，对比"直接问模型"与"RAG 问"的答案差异，记录模型是否仍出现幻觉。本章 V2.2 的《古籍智能信息处理研究现状》《大语言模型背景下文献的跨学科知识组织和可视化研究》可作方法参照，看 RAG 如何把"通用大模型"变成"你的领域助手"。</p></div>
+<h3 class="sec-h" id="s107">10.7 综合实践：聚类探索与文本分类解释</h3>
+<h4>任务一：对文本做聚类并解释</h4>
+<div class="callout quote"><p><b>小练习 10.1（机器学习）</b>：取第4章得到的文档向量（或任意文本嵌入），用 K-Means 聚类成若干组，看每组是否对应某个隐含主题；再用可解释方法（或人工抽样）判断"模型凭什么这么聚"，并指出哪一组可能因数据偏见而失真。本章 V2.1 的 <i>Applications of Machine Learning and Deep Learning in Genomics and Proteomics</i> 虽在生命科学，其"评估与可解释"思路可迁移到人文。</p></div>
 <span class="mod mod-theory">理论</span>
-<h4>任务二：设计提示模板并进行幻觉自检</h4>
-<ul><li><b>目标</b>：在任务一的 RAG 问答基础上加入引用回溯，检查回答能否由语料证据支持。</li><li><b>步骤</b>：<ol><li>设计要求附带来源片段的提示词模板；</li><li>提出 5 个问题并保存回答；</li><li>逐条核对答案与原文证据，标记无依据或矛盾内容；</li><li>修改模板后重复提问，比较前后差异。</li></ol></li><li><b>工具</b>：LLM + 自有语料（RAG）。</li><li><b>产出</b>：提示词模板、问答记录、证据核查表与反思。</li><li><b>评价量规</b>：模板可用（30%）、引用核查严谨（30%）、迭代与反思有据（40%）。</li></ul>
-<h3 class="sec-h" id="s118">11.8 讨论与小结：人机协同、学术责任与研究方法</h3>
-<h4>人机协同：学术工作的重新分工</h4>
-<p>大模型之后，学术工作正在被重新切分。有学者将这一变化概括为：科研正从"人类单一思辨"迈向<b>人机协同认知共生</b>——AI 不再只是检索与润色的工具，而开始在知识生成、理论扩展与范式重构中扮演<b>认知协作者</b>的角色。</p>
-<p><b>分工大致是这样划的</b>：</p>
-<table class="gtable"><thead><tr><th>环节</th><th>主要由谁承担</th></tr></thead><tbody><tr><td>文献检索、数据清洗、模型运算、结果可视化</td><td>AI（基础性、程序性工作）</td></tr><tr><td>提出问题、研究设计、价值权衡、理论综合、核心阐释</td><td>人（创造性、判断性工作）</td></tr></tbody></table>
-<p><b>一句要记住的话</b>：最终的判断力、对问题的定义权、核心的阐释和叙事，依然在人。有学者说得直白——<b>"你强他就强"</b>：你对所在领域理解越深，越能提出好问题，AI 带来的启发才越大；反之，AI 只会放大你的含糊。苏州大学张朋川教授在 2026 年第二届 CCF 人文智能大会上亦指出：<b>人的框架体系思维，最终决定了人工智能工具所能抵达的格局</b>。</p>
-<p><b>一个可感的例子</b>：面向甲骨文研究的智能体（腾讯与安阳师范学院合作）把大模型与专业数据库结合，学者用自然语言就能查询、比对甲骨文资料——技术能力被封装成随叫随到的"研究伙伴"。这类"把工具变成伙伴"的实践，正在古籍、档案、博物馆等领域快速铺开；该届大会亦以"数据驱动 + 计算建模 + 智能生成"概括这一新范式。</p>
-<p><b>伴随的挑战有三个</b>：</p>
-<ul><li><b>责任归属</b>：AI 生成的错误由谁负责？署名里要不要写 AI？（回看 11.6 的红线）</li><li><b>能力退化</b>：过度外包基础工作，判断力会不会一起萎缩？</li><li><b>评价失据</b>：当 AI 能承担大部分程序性工作，如何评价一个人的学术贡献？有建议提出在评审中试点<b>"研究者贡献指标"</b>——要求学者说明自己在问题提出、价值权衡、理论综合等核心环节的独创性贡献，与 AI 承担的基础性工作明确区隔。</li></ul>
-<div class="callout quote"><p><b>制度正在跟上</b>：中国社会科学院在推进人机融合科研时强调"<b>约束与赋能并重</b>"——既立规矩，也建智算中心、改评价机制、育复合人才；只立规矩不给支撑，只会让人"不敢用、不会用"。这与本课程的态度一致：鼓励用 AI 提效，零容忍用 AI 作弊。</p></div>
+<h4>任务二：用 SHAP 解释一个文本分类</h4>
+<ul><li><b>目标</b>：在任务一的探索基础上，改做有标签分类，并解释“模型靠什么判断”。</li><li><b>步骤</b>：<ol><li>取带标签文本（如两类主题）；</li><li>训练一个简单分类器；</li><li>用 SHAP 取 Top 特征词；</li><li>检查特征是否符合直觉；</li><li>写 150 字：可解释性为何关乎公平。</li></ol></li><li><b>工具</b>：sklearn + shap。</li><li><b>产出</b>：SHAP 特征图 + 解读。</li><li><b>评价量规</b>：分类正确（30%）、SHAP 正确（30%）、公平讨论（40%）。</li></ul>
+<h3 class="sec-h" id="s108">10.8 讨论与小结：方法迭代、岗位变化与模型评估</h3>
+<h4>方法迭代与科研岗位的重塑</h4>
+<p>学完机器学习，值得抬头看看这门技术正在怎样改变"做研究"这件事本身。</p>
+<p><b>方法的迭代在加速。</b> 以文本分析为例，主流方法栈十年内换了两代：词频统计 → TF-IDF 与主题模型（LDA）→ 预训练嵌入与 BERTopic → 大语言模型直接抽取与智能体流水线。这告诉你两件事：<b>具体工具的"保质期"在缩短</b>，今天热门的库三年后可能无人问津；但<b>"提出好问题 + 判断数据是否可信"的能力在升值</b>——它不随框架更替而失效。</p>
+<p><b>岗位的冲击已经发生。</b> 《自然》网站 2026 年 2 月刊载的一项研究调查了 40 余位学界与业界 AI 使用者，多数受访者坦言：AI 已显著降低对"编写代码、处理基础数据"人员的需求——这类工作以往多由研究生、博士后承担；计算机建模等初级岗位同样承压；连科学论文翻译这类周边工作也在萎缩（美国翻译协会科学与技术部门会员数在不到两年半内减少约 26%）。</p>
+<p><b>更值得警惕的是"新岗位不再诞生"。</b> 有计算生物学家感慨：若五年前组建实验室，聘请研究程序员是题中应有之义，如今 AI 足以胜任繁重的编码工作，此举或再无必要。这引出一条隐藏风险——<b>人才梯队的断裂</b>：这些初级岗位本是通往更高科学职位的阶梯，若新人失去"练级"机会，短期看是"以更低成本获得更多产出"，长期看却是后继无人。</p>
+<p><b>招聘标准也在改。</b> 有研究者表示，如今招博士后不再看重"是否会写基础代码"，而看重两件事：<b>驾驭 AI 的工具能力</b>，与<b>面对技术变革的开放心态</b>；她更倾向于寻找智能体的"训练家"。</p>
+<div class="callout quote"><p><b>对你的意义</b>：需要动手操作的实验岗、统筹项目的资深科学家目前仍在"安全区"，但自动化实验系统正在追赶。真正稳固的位置，属于<b>既懂一个领域、又能审计数据与驾驭模型</b>的复合型人才——这正是这门课想把你送去的地方。</p></div>
 <h4>本章小结与思考</h4>
-<p>带走三件事：<b>提示工程</b>（角色/任务/约束/示例）、<b>RAG 抑幻觉</b>、<b>智能体提效 + 诚信红线</b>（透明/不替代/不伪造）。大模型是书房里的新成员，主位是你。</p>
+<p>带走三件事：<b>监督 vs 无监督</b>（有无标签）、<b>评估四件套</b>（训练/验证/测试、混淆矩阵、基线、过拟合）、<b>可解释 + 偏见自觉</b>。模型是放大镜，不是判官。</p>
 <h4>思考题</h4>
-<ol><li>用 RAG 与不用 RAG 问同一古籍问题，答案差异说明了什么？</li><li>如果 AI 帮你写了文献综述初稿，你在作业里应如何声明才符合学术诚信？</li><li>"模型会编出处"对人文研究是致命伤。你会在流程的哪一步设卡，拦住幻觉流入结论？</li></ol><h3 class="sec-h" id="s119">11.9 学术前沿与延伸阅读</h3>
+<ol><li>如果你用机器学习给古诗"判作者"，训练数据偏向名家，结论会怎样偏？如何察觉？</li><li>为什么"准确率 95%"仍可能是一个糟糕的模型？举一个场景。</li><li>可解释性对人文研究为何特别重要？不可解释的模型能进入你的结题报告吗？</li></ol><h3 class="sec-h" id="s109">10.9 学术前沿与延伸阅读</h3>
 <div class="callout frontier"><span class="f-tag">知识拓展</span><p>下表为通过 OpenAlex（开放学术图谱，聚合期刊/会议/预印本）、DBLP（CS 会议期刊，含 SIGIR/UIST/DH/IJDAR/EPIA）、arXiv（预印本）、CrossRef（期刊 DOI 元数据）、CORE（开放获取库）检索到的真实文献，按来源/被引排序，供延伸阅读与实验报告引用。</p>
-<table class="gtable"><thead><tr><th>来源</th><th>年份</th><th>标题（链接）</th><th>作者 / 场所</th></tr></thead><tbody><tr><td>CrossRef</td><td>2024</td><td><a href="https://doi.org/10.36227/techrxiv.173121409.91676949/v1">Applications of AI Chatbots Based on Generative AI, Large Language Models and Large Multimodal Models</a></td><td>（被引 18）</td></tr><tr><td>CrossRef</td><td>2023</td><td><a href="https://doi.org/10.1007/978-1-4842-9367-6_5">Large Language Models</a></td><td>Generative AI（被引 9）</td></tr><tr><td>CrossRef</td><td>2024</td><td><a href="https://doi.org/10.36227/techrxiv.173121396.62005552/v2">Imperfectly Perfect AI Chatbots: Limitations of Generative AI, Large Language Models and Large Multimodal Models</a></td><td>（被引 8）</td></tr><tr><td>CrossRef</td><td>2024</td><td><a href="https://doi.org/10.52783/jier.v4i2.767">Impacts and Implications of Generative AI and Large Language Models: Redefining Banking Sector</a></td><td>Journal of Informatics Education and Research（被引 5）</td></tr><tr><td>CrossRef</td><td>2024</td><td><a href="https://doi.org/10.1007/979-8-8688-1001-5_1">Introduction to Generative AI and Large Language Models (LLMs)</a></td><td>Mastering Spring AI（被引 4）</td></tr><tr><td>CrossRef</td><td>2026</td><td><a href="https://doi.org/10.1016/j.drudis.2025.104593">Generative AI in pharmaceutical R&amp;amp;D: From large language models to AI agents to regulation</a></td><td>Drug Discovery Today（被引 3）</td></tr><tr><td>CrossRef</td><td>2025</td><td><a href="https://doi.org/10.1007/978-3-658-49218-2_7">AI Agents</a></td><td>Prompt Engineering in the Enterprise – An Introduction</td></tr><tr><td>CrossRef</td><td>2026</td><td><a href="https://doi.org/10.3390/books978-3-7258-7704-1">Generative AI and Large Language Models</a></td><td></td></tr></tbody></table>
+<table class="gtable"><thead><tr><th>来源</th><th>年份</th><th>标题（链接）</th><th>作者 / 场所</th></tr></thead><tbody><tr><td>CrossRef</td><td>2019</td><td><a href="https://doi.org/10.1201/9780429448782-8">Deep Learning</a></td><td>Machine Learning and its Applications（被引 25）</td></tr><tr><td>CrossRef</td><td>2021</td><td><a href="https://doi.org/10.1201/9781003133681-2">Fundamental Models in Machine Learning and Deep Learning</a></td><td>Design of Intelligent Applications Using Machine Learning and Deep Learning Techniques（被引 8）</td></tr><tr><td>CrossRef</td><td>2022</td><td><a href="https://doi.org/10.1002/9781119824961.ch4">Explaining Artificial Intelligence, Machine Learning, and Deep Learning Models</a></td><td>Risk Modeling（被引 1）</td></tr><tr><td>CrossRef</td><td>2020</td><td><a href="https://doi.org/10.1007/978-3-030-49724-8_1">Machine Learning Paradigms: Introduction to Deep Learning-Based Technological Applications</a></td><td>Learning and Analytics in Intelligent Systems（被引 1）</td></tr><tr><td>CrossRef</td><td>2023</td><td><a href="https://doi.org/10.1201/9781003328780-8">Applications of Machine Learning and Deep Learning in Genomics and Proteomics</a></td><td>Applications of Machine Learning and Deep Learning on Biological Data</td></tr><tr><td>CrossRef</td><td>2019</td><td><a href="https://doi.org/10.1109/deep-ml48427.2019">2019 International Conference on Deep Learning and Machine Learning in Emerging Applications (Deep-ML)</a></td><td></td></tr><tr><td>CrossRef</td><td>2023</td><td><a href="https://doi.org/10.1201/9781003290100-16">Other Models of Deep Learning and Applications of Deep Learning</a></td><td>Machine Learning</td></tr><tr><td>CrossRef</td><td>2023</td><td><a href="https://doi.org/10.1201/9781003247746-8">Machine Learning Optimization Applications</a></td><td>Swarm Intelligence and Evolutionary Computation</td></tr></tbody></table>
 <p><b>课堂复现（检索即方法）</b>：下列代码直接调用 OpenAlex 免费 API 复现本章文献检索（无需密钥）。</p>
 <pre class="code" data-lang="python"><code>import urllib.request, urllib.parse, json
 q = 'data science digital humanities'
@@ -129,12 +110,8 @@ for w in oa['results']:
     print(w['publication_year'], w['title'], '-&gt;', (w.get('primary_location') or {}).get('source', {}).get('display_name'))</code></pre>
 <p><b>误用警示</b>：① arXiv 预印本未经同行评审，引用须标 preprint 并追正式版；② 被引数代表影响力非结论正确；③ 商业库（WoS/Scopus/Elsevier/JSTOR/CNKI）本环境无订阅，需机构账号获取后再并入。</p>
 <p><b>与实验衔接</b>：将任一方法对照本章实验改写数据集或提示词，即可形成有学术依据的结题报告。</p></div>
-<div class="callout src"><h4>第11章·中文核心期刊文献实证（V2.2·19 种图情档核心期刊）</h4><p>下表论文来自 19 种中文图情档核心期刊（中国图书馆学报、情报学报、情报资料工作、档案学通讯、大学图书馆学报、图书情报工作、数据分析与知识发现、情报杂志、情报理论与实践、图书与情报、档案学研究、图书馆杂志、图书情报知识、图书馆论坛、图书馆学研究、图书馆建设、情报科学、现代情报、信息资源管理学报），经 Web 检索（期刊官网 / CNKI 索引 / DOI 溯源）按主题核实得到真实文献（含 DOI/链接）。</p>
-<table class="gtable"><thead><tr><th>来源期刊</th><th>年份</th><th>标题（链接）</th><th>作者</th></tr></thead><tbody><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.09.012">智慧图书馆建设过程中技术元素分析及知识图谱构建研究</a></td><td>程秀峰, 曹琪, 蒋开宸, 周梦蝶</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.23.010">古籍智能信息处理研究现状</a></td><td>刘洋, 王东波</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.23.002">大语言模型背景下文献的跨学科知识组织和可视化研究</a></td><td>姜霖, 顾继光</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.08.004">Comparative Study on ChatGPT and Scholars' Abstracts</a></td><td>张强, 王潇冉, 高颖, 王常珏, 周洪</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.18.004">ChatGPT生成综述的质量评测与应用策略</a></td><td>林鑫, 刘泽妃</td></tr><tr><td>数据分析与知识发现</td><td>2024</td><td><a href="https://manu44.magtech.com.cn/Jwk_infotech_wk3/CN/10.11925/infotech.2096-3467.2023.0737">基于ChatGPT+Prompt的专利技术功效实体自动生成研究</a></td><td>白如江, 陈启明, 张玉洁 等</td></tr><tr><td>情报理论与实践</td><td>2024</td><td><a href="https://doi.org/10.16353/j.cnki.1000-7490.2024.04.006">融合大语言模型的国防科技情报智能感知系统构建及应用研究</a></td><td>林卓, 张福山, 陈乐</td></tr><tr><td>情报理论与实践</td><td>2023</td><td><a href="https://doi.org/10.16353/j.cnki.1000-7490.2023.07.002">AIGC驱动的智慧图书馆转型:框架、路径与挑战</a></td><td>赵杨, 张雪, 范圣悦</td></tr></tbody></table>
-<p><b>课堂复现（中文文献检索）</b>：这些期刊正式全文多见于 CNKI/万方/维普（本环境无订阅）。可在机构网络以「期刊名 + 主题词」检索，导出 BibTeX/RIS 后交我并入；DOI 可在 https://doi.org/&lt;DOI&gt; 溯源摘要。</p>
-<p><b>误用警示</b>：① 引用以期刊正式版本为准（年/卷/期/页）；② 回到原文核对方法与数据；③ 与本节实验的映射是"启发"而非"背书"。</p>
-<p><b>与实验衔接</b>：将上表任一中文方法（如中文知识图谱、机器学习人文应用）对照本章实验改写，即可形成有本土学术依据的结题报告。</p></div>
-<div class="readbox"><button class="btn" id="markRead" data-ch="11">标记为已读</button><span class="dot" id="readDot"></span><span>进度自动保存于本机浏览器</span></div>
+<div class="readbox"><button class="btn" id="markRead" data-ch="10">标记为已读</button><span class="dot" id="readDot"></span><span>进度自动保存于本机浏览器</span></div>
+<div class="callout quote"><p><b>本章配套游戏</b>：<a href="模块十_模型审判.html">模型审判</a></p></div>
   </main>
 </div>
 <div id="termtip"></div>
