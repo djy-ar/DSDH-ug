@@ -17,7 +17,6 @@
 | 站点依赖 | `requirements-site.txt` | 固定版本的 MkDocs 与 Material 主题 |
 | 静态资源准备脚本 | `scripts/prepare_site_assets.py` | 从教材、游戏和图片源生成站点所需副本 |
 | GitHub Pages 工作流 | `.github/workflows/deploy-pages.yml` | 在 `main` 推送或手动触发时构建并部署站点 |
-| 单文件翻页预览 | `课程导入/数据科学与数字人文_互动翻页教材.html` | 可直接在浏览器打开的交互翻页版本 |
 | 实验教材预览 | `数字人文实验_教材预览.html` | 另一套《数字人文实验》教材内容 |
 | 教材 PDF | `数据科学与数字人文_教材_V2.2.pdf` | 离线阅读版本 |
 
