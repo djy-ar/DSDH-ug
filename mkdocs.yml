@@ -32,10 +32,11 @@ nav:
       - 第 7 章　空间人文: 教材/ch07.html
       - 第 8 章　计算机视觉: 教材/ch08.html
       - 第 9 章　知识图谱: 教材/ch09.html
-      - 第 10 章　机器学习: 教材/ch10.html
-      - 第 11 章　生成式 AI: 教材/ch11.html
-      - 第 12 章　AI 前沿: 教材/ch12.html
-      - 第 13 章　综合项目: 教材/ch13.html
+      - 第 10 章　统计学基础: 教材/ch10.html
+      - 第 11 章　机器学习: 教材/ch11.html
+      - 第 12 章　生成式 AI: 教材/ch12.html
+      - 第 13 章　AI 前沿: 教材/ch13.html
+      - 第 14 章　综合项目: 教材/ch14.html
   - 实验:
       - CBDB 人物关系网络: experiments/cbdb.md
   - 课堂游戏: games.md

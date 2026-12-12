@@ -71,10 +71,10 @@ if (chapter) {
   const frontier = document.querySelector(".callout.frontier");
   const chineseSources = document.querySelector(".callout.src");
   if (frontier && !frontier.id) {
-    frontier.id = chapter === "11" || chapter === "10" ? "sec12" : "sec11";
+    frontier.id = chapter === "12" || chapter === "11" ? "sec12" : "sec11";
   }
   if (chineseSources && !chineseSources.id) {
-    chineseSources.id = chapter === "11" ? "sec13" : "sec12";
+    chineseSources.id = chapter === "12" ? "sec13" : "sec12";
   }
 }
 
